@@ -26,10 +26,10 @@ function openText(id){
 let title,html
 if(id==='guide'){
 title='淇水之畔'
-html=para('《诗经·卫风·氓》中的女子回望一段婚姻。她如何判断谁失了信？当她说出「亦已焉哉」，又能决定什么？')+para('上篇轻点诗句，辨「贰」的两种解释。下篇依次翻读三签，听听归家路上那声笑。')+'<a href="#upper" class="action">第 2 页　回望</a><a href="#lower" class="action">第 3 页　决断</a>'+para('<a href="'+md+'">下一展区 · 牡丹亭</a>　<a href="'+$('.brand').href+'">返回总导览</a>')+btn('refs','本页出处与制作说明 ↗')
+html=para('《诗经·卫风·氓》中的女子回望一段婚姻。她如何判断谁失了信？当她说出「亦已焉哉」，又能决定什么？')+para('上篇轻点诗句，辨「贰」的两种解释。下篇依次翻读三签，听听归家路上那声笑。')+'<a href="#upper" class="action">第 2 页　回望</a><a href="#lower" class="action">第 3 页　决断</a>'+para('<a href="'+md+'">下一展区 · 牡丹亭</a>　<a href="'+$('.brand').href+'">返回总导览</a>')+btn('refs','本页出处 ↗')
 }else if(id==='refs'){
 title='本页出处'
-html=para(data.sources[page])+'<b>展区参考文献</b>'+data.refs.map(x=>para(x.replace(/https:[^ ]+/g,u=>'<a target="_blank" rel="noopener" href="'+u+'">'+u+'</a>'))).join('')+'<hr><b>制作说明</b>'+para('依据小组提供的第 2、3 页定稿编排。ChatGPT 辅助网页设计、编程、导览文字与动效制作，插画由生成式 AI 绘制。')
+html=para(data.sources[page])+'<b>展区参考文献</b>'+data.refs.map(x=>para(x.replace(/https:[^ ]+/g,u=>'<a target="_blank" rel="noopener" href="'+u+'">'+u+'</a>'))).join('')
 }else if(id==='notes'){
 title='关键词微注'
 html=para('据王秀梅译注本 · 《卫风·氓》')+'<div class="notes">'+data.notes[page].map(x=>'<div><b>'+x.split('：')[0]+'</b>　'+x.split('：')[1]+'</div>').join('')+'</div>'
