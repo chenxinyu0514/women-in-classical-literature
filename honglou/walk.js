@@ -7,13 +7,9 @@ function bar(line,actions){return '<div class="bar"><p>'+line+'</p><div class="a
 function pop(title,html){d.innerHTML='<button class="close" aria-label="关闭" onclick="d.close()">×</button><h2>'+title+'</h2>'+html;if(!d.open)d.showModal();d.scrollTop=0}
 d.onclick=e=>{if(e.target===d&&e.clientX<d.getBoundingClientRect().left||e.target===d&&e.clientX>d.getBoundingClientRect().right)d.close()}
 $('#home').onclick=()=>go(0)
-const previous='<a class="previous" href="https://spring-dream-mudanting-draft.alightgiant8.chatgpt.site/">上一展区 · 牡丹亭</a>'
-const link='<a href="https://qinghen-cisheng.poeticchina2048.chatgpt.site/#compare">下一展区 · 三种情感</a>'
-$('#menu').onclick=()=>pop('夜游潇湘馆','<p>黛玉如何回应宝玉的心意？这份回应又为何留在了潇湘馆？</p><a href="../index.html">返回展览导览</a>'+previous+names.map((s,i)=>goBtn((i<4?'读帕　':'题帕　')+s+(i===at?'　· 此处':''),i)).join('')+'<h3>展览导读</h3><a href="guide.html#read">第六页　读帕原文与分析</a><a href="guide.html#write">第七页　题帕诗与细读</a>'+btn('引文与参考文献','refs()')+link)
-async function refs(){
- const doc=new DOMParser().parseFromString(await (await fetch('guide.html')).text(),'text/html'),a=doc.querySelectorAll('footer a')
- pop('引文与参考文献',[a[0],a[1],a[3]].map(x=>x.outerHTML).join('')+'<p>'+doc.querySelector('footer small').innerHTML+'</p>')
-}
+const previous='<a class="previous" href="../peony/index.html#xunmeng">上一展区 · 牡丹亭</a>'
+const link='<a href="../compare/index.html#compare">下一展区 · 三种情感</a>'
+$('#menu').onclick=()=>pop('夜游潇湘馆','<p>黛玉如何回应宝玉的心意？这份回应又为何留在了潇湘馆？</p><a href="../index.html">返回展览导览</a>'+previous+names.map((s,i)=>goBtn((i<4?'读帕　':'题帕　')+s+(i===at?'　· 此处':''),i)).join('')+'<h3>展览导读</h3><a href="guide.html#read">第六页　读帕原文与分析</a><a href="guide.html#write">第七页　题帕诗与细读</a>'+btn('旧帕有忆','study(1)')+btn('黛玉真的放心了吗？','study(2)')+btn('两种读法 · 喜与惧','study(4)')+btn('延伸阅读 · 焚帕','study(6)')+''+btn('引文与参考文献','refs()')+link)
 function flies(){return Array.from({length:19},(_,i)=>'<span class="flies" style="left:'+((i*37)%96+2)+'%;top:'+(36+i*19%63)+'%;animation-delay:-'+i*.71+'s"></span>').join('')}
 function enter(){
  if(pending)return
@@ -31,7 +27,7 @@ const facts=[
 ]
 function fact(i,b){
  seen.add(b.innerText);b.classList.add('seen')
- let [name,q,p,img]=facts[i];pop(name,(img!=null?'<img src="scene'+img+'.webp" alt="'+name+'">':'')+'<h3>'+(i==3?q:'「'+q+'」')+'</h3><p>'+p+'</p>'+btn('回到内室','d.close()')+goBtn(i<3?'展帕 · 读五情':'推窗 · 月下离馆',i<3?2:6))
+ let [name,q,p,img]=facts[i];pop(name,(img!=null?'<img src="scene'+img+'.webp" alt="'+name+'">':'')+'<h3>'+(i==3?q:'「'+q+'」')+'</h3><p>'+p+'</p>'+btn(['栏杆上晾着什么？','旧帕有忆 · 揩拭、甩、摔','黛玉真的放心了吗？','掌灯之前','喜与惧 · 两种读法','湘妃与心愿 · 读张新之'][i],'study('+i+')')+btn('回到内室','d.close()')+goBtn(i<3?'展帕 · 读五情':'推窗 · 月下离馆',i<3?2:6))
 }
 function lamp(){
  if(pending)return
@@ -54,15 +50,16 @@ function go(n){
  garden()
  }else write()
  }else{
- m.innerHTML='<div class="art" style="background-image:url(lantern.webp);background-size:auto 122%;background-position:left">'+flies()+'</div><div class="outro"><p>两方旧帕，藏着未曾说出口的情意。</p><p>三首绝句，写下不能公然诉说的心事。</p></div>'+bar('',goBtn('重游',0)+btn('查阅文献','refs()')+link)
+ m.innerHTML='<div class="art" style="background-image:url(lantern.webp);background-size:auto 122%;background-position:left">'+flies()+'</div><div class="outro"><p>《氓》的女子作别，杜丽娘寻梦，黛玉题帕。</p><p>她们各自作出的选择，改变了什么？</p></div>'+bar('',btn('有字的 · 焚帕','study(6)')+btn('查阅文献','refs()')+link)
  }
 }
 notes['泪泪']=['从蓄泪到垂泪。','「蓄泪」的末字又领起「泪空垂」，构成句内顶真。','眼泪再也藏不住了，下一句却仍要「暗洒」。']
 function write(){
  let count=0,start=null,dist=0
- const words=['眼空蓄泪泪空垂，','暗洒闲抛却为谁？','尺幅鲛绡劳惠赠，','叫人焉得不伤悲！']
- $('.sheet').innerHTML='<span class="note">题帕三绝 · 其一</span><section class="verse">'+words.map(s=>'<div>'+s.replace(/空|泪泪|为谁|鲛绡|惠赠|./gu,k=>[...k].map(c=>'<b '+(notes[k]?'data-word="'+k+'"':'')+'>'+c+'</b>').join(''))+'</div>').join('')+'<button id="brush" aria-label="提笔自动题诗" onclick="play()"></button></section><span class="note" id="hint">滑动题诗，或轻点毛笔</span>'
- m.insertAdjacentHTML('beforeend',bar('暗洒闲抛却为谁？',goBtn('烛前',3)+btn('自动题诗','play()','primary')+goBtn('隔窗有影',5)))
+ const words=verses[poem]
+ Object.assign(notes,{'难拂拭':['泪痕落在枕上、袖边，想拭也难。'],'任他':['从「难拂拭」到「任他」，她索性由着泪水落下。'],'点点':['「点点」与「斑斑」相应，把眼泪写成了看得见的痕迹。'],'湘江':['娥皇、女英泪染斑竹的传说，引出窗前的千竿竹。'],'亦':['一个「亦」字，将湘江边的竹与潇湘馆窗前的竹并在了一起。'],'不识':['湘妃的旧迹尚在，自己的眼泪会留下痕迹吗？','末句仍是疑问。读出黛玉的心愿容易，说她已经放心，却还要再想想。']})
+  $('.sheet').innerHTML='<div class="tabs">'+['其一','其二','其三'].map((t,i)=>'<button aria-pressed="'+(i===poem)+'" onclick="turn('+i+')">'+t+'</button>').join('')+'</div><section class="verse">'+words.map(s=>'<div>'+s.replace(/难拂拭|任他|点点|湘江|亦|不识|空|泪泪|为谁|鲛绡|惠赠|./gu,k=>[...k].map(c=>'<b '+(notes[k]?'data-word="'+k+'"':'')+'>'+c+'</b>').join(''))+'</div>').join('')+'<button id="brush" aria-label="提笔自动题诗" onclick="play()"></button></section><span class="note" id="hint">滑动题诗，或轻点毛笔</span>'
+ m.insertAdjacentHTML('beforeend',bar(['暗洒闲抛却为谁？','枕上袖边，泪痕何在？','窗前的竹，也有泪痕吗？'][poem],goBtn('烛前',3)+btn('自动题诗','play()','primary')+goBtn('隔窗有影',5)))
  const v=$('.verse'),chars=[...v.querySelectorAll('b')],brush=$('#brush')
  function paint(){
  let x=chars[Math.min(count,31)];brush.style.left=(x.parentNode.offsetLeft+x.parentNode.offsetWidth/2)+'px';brush.style.top=(x.getBoundingClientRect().top-v.getBoundingClientRect().top+8)+'px'
@@ -75,7 +72,8 @@ function write(){
  clearInterval(auto);auto=null;brush.hidden=true;v.classList.add('ready')
  $('#hint').textContent='轻点朱色字词，展开细读'
  $('.bar p').textContent='手帕原本用来拭泪，黛玉却用它写下了自己为何流泪。'
- $('.actions').innerHTML=btn('重新落笔','go(4)')+'<a href="guide.html#write">逐句读</a>'+goBtn('隔窗有影',5,'primary')
+ if(poem) $('.bar p').textContent=poem===1?'拭不去的泪，落在枕上，也落在袖边。':'一问为谁落泪，再问泪痕可还在。'
+ $('.actions').innerHTML=btn('重新落笔','go(4)')+btn('逐句读','study('+(7+poem)+')')+(poem<2?btn('题其'+['二','三'][poem],'turn('+(poem+1)+')','primary'):goBtn('隔窗有影',5,'primary'))
  const keys=new Set()
  v.querySelectorAll('[data-word]').forEach(b=>{
  const key=b.dataset.word
@@ -94,6 +92,6 @@ function write(){
  v.onlostpointercapture=v.onpointerup=v.onpointercancel=()=>start=null
  requestAnimationFrame(paint)
 }
-function routeWalk(){go(location.hash==='#five'?2:location.hash==='#write'?4:location.hash==='#read'?1:0)}
+function routeWalk(){if(/^#write[123]$/.test(location.hash))return turn(Number(location.hash.slice(-1))-1);go(location.hash==='#five'?2:location.hash==='#write'?4:location.hash==='#read'?1:0)}
 soundSetup();window.onhashchange=routeWalk;routeWalk()
 for(let src of ['room.webp','desk.webp','lantern.webp']){let im=new Image();im.src=src}

@@ -1,5 +1,6 @@
 let frame,amb,visited=new Set(),current=0
 function mix(){
+ if(location.protocol==='file:' && amb){amb.volume=muted||document.hidden?0:[.55,.27,.15,.24,.19,.27,.55][at];return}
  if(!volume)return
  volume.gain.setTargetAtTime(muted||document.hidden?0:[.55,.27,.15,.24,.19,.27,.55][at],ctx.currentTime,muted?.05:.42)
 }
@@ -8,7 +9,7 @@ function soundSetup(){
  $('#sound').onclick=async()=>{
  if(!ctx){
  ctx=new AudioContext();volume=ctx.createGain();volume.gain.value=0;volume.connect(ctx.destination)
- amb=new Audio('garden.mp3');amb.loop=true;ctx.createMediaElementSource(amb).connect(volume)
+ amb=new Audio('garden.mp3');amb.loop=true;if(location.protocol!=='file:')ctx.createMediaElementSource(amb).connect(volume)
  }
  muted=!muted
  if(!muted){ctx.resume();amb.play().catch(()=>{muted=true;sync()})}
