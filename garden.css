@@ -6,3 +6,52 @@ dialog{width:min(510px,92vw);padding:32px;background:#fff5e3;color:#204335;borde
 @media(prefers-reduced-motion:reduce){*,:after{animation:none!important}}
 @media(min-aspect-ratio:1.12) and (min-width:741px){.painting:before{background:linear-gradient(90deg,#fae6c343 0%,#fae6c3aa 31%,transparent 44%)}.intro p,h1,h2{text-shadow:0 0 10px #feefcd}}
 @media(max-aspect-ratio:1.48) and (min-aspect-ratio:1.12) and (min-width:741px){.painting:before{background:linear-gradient(90deg,#f6e2bb 12%,#f9e3c3ed 37%,transparent 52%)}}
+
+dialog { box-shadow: 0 14px 60px #14231752; overscroll-behavior: contain; }
+dialog h2 { margin-right: 1em; line-height: 1.45; }
+dialog .x { line-height: 1.4; min-width: 32px; }
+dialog p { line-height: 1.95; }
+#directory { width: min(550px, 92vw); }
+#directory a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 12px 0;
+  line-height: 1.65;
+  column-gap: 6px;
+}
+#directory a:hover, #directory a:focus-visible { background-color: #e8d2a744; }
+#directory span { letter-spacing: .1em; }
+#directory em, #directory strong {
+  font-size: 14px;
+  font-style: normal;
+  font-weight: normal;
+  color: #913b28;
+  letter-spacing: .08em;
+  text-align: right;
+}
+#directory small { color: #66533b; grid-column: 1; }
+#directory a:nth-last-child(-n+3) small { grid-column: 2; }
+#directory a:last-child { padding-bottom: 0; }
+#farewell small { float: none; display: block; letter-spacing: .2em; margin-bottom: 10px; }
+#farewell a { padding: 10px 0; }
+@media(max-aspect-ratio:1.12),(max-width:740px) {
+  .intro p { max-width: 25em; }
+  #directory a { padding: 10px 0; }
+  #directory em, #directory strong { font-size: 12px; }
+  #directory small { font-size: 13px; }
+  #directory a:nth-last-child(-n+3) small { text-align: right; }
+}
+@media(max-width:360px) {
+  #directory a:nth-last-child(-n+3) small { grid-column: 1 / -1; text-align: left; }
+}
+
+.intro p { text-wrap: balance; }
+@media(min-width: 741px) and (min-aspect-ratio: 1.12) {
+  .intro p { max-width: 28vw; }
+}
+@media(max-width: 400px) {
+  .pin:nth-child(3) { left: 80%; }
+  .pin:nth-child(4) { left: 79%; }
+  .pin:nth-child(2) { left: 57%; }
+}

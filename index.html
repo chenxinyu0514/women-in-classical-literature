@@ -9,13 +9,63 @@
 <header><span class="seal">古典<br>文学</span>马来亚大学　·　中文研究</header>
 <section class="intro"><div class="kicker">数字文学展览　／　7006</div>
 <h1>文学中的女性</h1><h2>从《诗经》到《红楼梦》</h2>
-<p>从淇水渡口到潇湘馆，听三位女子诉说心事。她们如何表达情感，又有哪些事能由自己决定？</p>
-<div class="entry"><a href="meng/index.html">循径入园　⟶</a><button onclick="directory.showModal()">展区目录</button></div>
+<p>从淇水之畔到潇湘馆，三位女子如何诉说心事？哪些事又能由她们自己决定？</p>
+<div class="entry"><a href="meng/index.html">循径入园　⟶</a><button onclick="showPanel('directory')">展区目录</button></div>
 </section>
-<footer><button onclick="about.showModal()">制作说明</button><i></i>点选图中题签，自由游园</footer>
+<footer><button onclick="showPanel('about')">观展指南</button><i></i>点选图中题签，自由游园</footer>
 </main>
-<dialog id="directory"><button class="x" aria-label="关闭" onclick="this.parentNode.close()">×</button><h2>游园次序</h2><a href="meng/index.html">一　淇水之畔<small>《诗经·卫风·氓》</small></a><a href="peony/index.html">二　春色与梦痕<small>《牡丹亭》惊梦、寻梦</small></a><a href="honglou/index.html">三　帕影与诗泪<small>《红楼梦》黛玉题帕</small></a><a href="compare/index.html#compare">四　情痕与辞声<small>人物比较与文学批评</small></a><a href="index.html#exit">出园<small>回望与文献</small></a></dialog>
-<dialog id="about"><button class="x" aria-label="关闭" onclick="this.parentNode.close()">×</button><h2>制作说明</h2><p>全展依次走过淇水之畔、杜府花园与潇湘馆，最后在情痕与辞声展区比较三位女性的选择。展区边缘的「游园」可返回地图或切换展区。</p><p>导览、《氓》与《红楼梦》使用 ChatGPT 辅助构思、交互设计与编程，部分插画及游园地图由生成式 AI 绘制。《红楼梦》的环境音由 Sound 生成。各展区的引文和研究资料见相应页面。</p></dialog>
-<dialog id="farewell"><button class="x" aria-label="回到地图" onclick="this.parentNode.close()">×</button><small>出园　／　回望</small><h2>她们能决定什么？</h2><p>《氓》中的女子说出「亦已焉哉」，为这段往事下了自己的判断。杜丽娘醒来，还要循着梦里的路再走一次。黛玉把诗写在帕上。小说没有写她送回诗帕，读者却读到了她的回答。</p><p>她们能说出自己的判断，能出发，能落笔。至于话能否被听见、情意能否成全，还要看身边的人如何回应。</p><a href="compare/index.html#readings">重读文学批评站　⟶</a><a href="honglou/guide.html#sources">查阅《红楼梦》文献　⟶</a><a href="index.html">重回游园图　⟶</a></dialog>
-<script>function exitView(){if(location.hash==='#exit'){directory.close();farewell.showModal()}}exitView();onhashchange=exitView;farewell.onclose=()=>history.replaceState(null,'',location.pathname+location.search)</script>
-<script src="tour.js" data-room="0"></script></body></html>
+
+<dialog id="directory" aria-labelledby="route-title">
+  <button class="x" aria-label="关闭">×</button>
+  <h2 id="route-title">游园次序</h2>
+  <a href="meng/index.html"><span>淇水之畔</span><em>先秦</em><small>《诗经·卫风·氓》</small><strong>直诉 · 决绝</strong></a>
+  <a href="peony/index.html"><span>春色与梦痕</span><em>明代</em><small>《牡丹亭》惊梦、寻梦</small><strong>寄梦 · 抗理</strong></a>
+  <a href="honglou/index.html"><span>帕影与诗泪</span><em>清代</em><small>《红楼梦》黛玉题帕</small><strong>寄诗 · 自守</strong></a>
+  <a href="compare/index.html#compare"><span>人物比较</span><small>三种情感，三种命运</small></a>
+  <a href="compare/index.html#readings"><span>文学批评</span><small>同一段《氓》，两种读法</small></a>
+  <a href="#exit"><span>出园回望</span><small>她们能决定什么？</small></a>
+</dialog>
+<dialog id="about" aria-labelledby="guide-title">
+  <button class="x" aria-label="关闭">×</button>
+  <h2 id="guide-title">观展指南</h2>
+  <p>点「循径入园」，从淇水之畔读起。也可以轻点画中的题签，先去你想看的地方。</p>
+  <p>在淇水边点读诗句，进杜府花园随杜丽娘寻梦，再到潇湘馆叩门，读黛玉写在旧帕上的诗。</p>
+  <p>点展区边缘的「游园」即可换站。到「情痕与辞声」，先看三位女子的选择，再从「两种读法」重读《氓》。</p>
+  <a href="meng/index.html">循径入园　⟶</a>
+</dialog>
+<dialog id="farewell" aria-labelledby="exit-title">
+  <button class="x" aria-label="回到地图">×</button>
+  <small>出园　／　回望</small>
+  <h2 id="exit-title">她们能决定什么？</h2>
+  <p>《氓》中的女子用「亦已焉哉」作结。杜丽娘醒来，又循着梦里的路走了一遍。黛玉接过两方旧帕，在帕上写下三首诗。</p>
+  <p>黛玉写给谁看？第三十四回写了她如何落笔，却没有写宝玉读诗。先读到这份心意的，倒是捧着书的我们。</p>
+  <p>从淇水到潇湘馆，她们能决定如何诉说，却未必能决定谁会听见、谁肯回应。</p>
+  <a href="compare/index.html#compare">回看三位女子的选择　⟶</a>
+  <a href="compare/index.html#readings">重读《氓》的两种读法　⟶</a>
+  <a href="index.html">重回游园图　⟶</a>
+</dialog>
+<script>
+  function showPanel(id) {
+    document.getElementById(id).showModal();
+  }
+  const exitPanel = document.getElementById('farewell');
+  function syncExit() {
+    if (location.hash === '#exit') {
+      document.getElementById('directory').close();
+      if (!exitPanel.open) exitPanel.showModal();
+    } else {
+      exitPanel.close();
+    }
+  }
+  for (const close of document.querySelectorAll('dialog .x')) {
+    close.onclick = () => close.closest('dialog').close();
+  }
+  exitPanel.onclose = () => {
+    if (location.hash === '#exit') history.replaceState(null, '', location.pathname + location.search);
+  };
+  window.addEventListener('hashchange', syncExit);
+  window.addEventListener('pageshow', syncExit);
+  syncExit();
+</script>
+<script src="tour.js" data-room="0"></script>
+</body></html>
