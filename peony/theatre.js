@@ -4,7 +4,7 @@ const icon=k=>'<svg aria-hidden="true"><use href="#'+k+'"/></svg>';
 const stage=$('hall'),screen=$('matte'),detail=$('detail'),paper=$('paper'),folio=$('folio'),rail=$('seek'),words=$('words'),reduced=$('reduce'),music=$('music'),birds=$('birds');
 
 const starts=[0,17,34,51,0,17,34,53],total=[69,73];
-let act=0,pos=[0,0],begun=[false,false],playing=false,sound=false,hold=false,toggled=false,holdPointer=null,lastVisual='',lastContent='',lastActions='',lastSection=-1,lastClock=0,direction=0;
+let act=0,pos=[0,0],begun=[false,false],playing=false,sound=true,hold=false,toggled=false,holdPointer=null,lastVisual='',lastContent='',lastActions='',lastSection=-1,lastClock=0,direction=0;
 let savedView=[],returnView='',stack=[],reading='',readScroll={},getShotAfter=0,onceMotion=-1,pausedTime=0;
 const prefer=window.matchMedia('(prefers-reduced-motion: reduce)');
 function setting(key,val){
@@ -21,25 +21,25 @@ function where(){
  let cue=chapters[j][k];return {j,k,id:10*j+k,cue,elapsed,part:elapsed-cue[0],ending:pos[act]>=total[act],prologue:!begun[act]}
 }
 function timeOf(id){const [j,k]=split(id);return starts[j]+chapters[j][k][0]}
-const fileOf=v=>({a:'day-one',b:'day-two',w:'willow'}[v.length===2?v[0]:'']||v);
+// One independently composed leaf for each narrative beat.
+const leaves={
+ a0:'enter',a1:'peony',a2:'bloom',a3:'study',a4:'sleep',a5:'wake',
+ b0:'return',b1:'skirt',b2:'explain',b3:'alone',b4:'empty',b5:'plum',
+ w0:'dream',w1:'absent',gaze:'mirror',flower:'peony',sleep:'sleep',
+ offer:'dream',walk:'skirt',explain:'explain',reach:'absent',leave:'plum'
+};
+const fileOf=v=>leaves[v]||v;
 const preload={};function prepare(v){const file=fileOf(v);if(preload[file])return preload[file];const im=new Image();im.src='art/'+file+'.webp';preload[file]=im;return im}
-const foci={a0:.45,a1:.59,a2:.5,a3:.48,a4:.53,a5:.56,b0:.44,b1:.54,b2:.51,b3:.48,b4:.4,b5:.56,w0:.51,w1:.51};
+const foci={a0:.46,a1:.57,a2:.5,a3:.48,a4:.51,a5:.44,b0:.4,b1:.53,b2:.43,b3:.49,b4:.38,b5:.53,w0:.5,w1:.46,mirror:.69};
 function makeFrame(v){
  const root=document.createElement('div');root.className='frame'+(v[0]==='w'&&v.length===2?' wide':'');root.dataset.art=v;
  const plate=document.createElement('div');plate.className='plate';root.append(plate);
  plate.style.backgroundImage='url(art/'+fileOf(v)+'.webp)';
- if(v.length===2){
-  const col=v[0]==='w'?0:+v[1]%2,row=v[0]==='w'?+v[1]:Math.floor(+v[1]/2),n=v[0]==='w'?1:2;
-  const basis='(max(100cqw, 200cqh) + 4px)';
-  plate.style.backgroundSize='calc('+basis+' * '+n+') auto';
-  plate.style.backgroundPosition='calc((100cqw - '+basis+') * '+foci[v]+' - '+basis+' * '+col+') calc((100cqh - '+basis+' * .5) * .5 - '+basis+' * '+row+' * .5)';
- }else if(v==='mirror')plate.style.backgroundPosition='62% 40%';
- else if(v==='veranda')plate.style.backgroundPosition='35% 42%';
- else if(v==='wake')plate.style.backgroundPosition='64% 45%';
+ plate.style.backgroundPosition=(v==='w1'?'45%':v==='w0'?'49%':((foci[v]||.5)*100)+'%')+' center';
  return root
 }
 function plateHTML(v){return '<div class="plates" role="img" aria-label="'+paintings[v]+'">'+makeFrame(v).outerHTML+'</div>'}
-const before={gaze:'mirror',flower:'a1',sleep:'a3',offer:'w0',walk:'a0',explain:'b2',reach:'w1',leave:'b5'};
+
 const holdName=()=>hold||toggled;
 const fadedFrames=new Map();
 function swapPlate(v){
@@ -55,19 +55,12 @@ function swapPlate(v){
 function paint(v,frame){
  const close=!!moving[v];
  if(lastVisual!==v){
-  lastVisual=v;const base=close?before[v]:v;
+  lastVisual=v;const base=close?({gaze:'mirror',flower:'a1',sleep:'a4',offer:'w0',walk:'b1',explain:'b2',reach:'w1',leave:'b5'}[v]):v;
   $('air').style.setProperty('--amb','url(art/'+fileOf(base)+'.webp)');
   $('painting').setAttribute('aria-label',moving[v]||paintings[base]);
   swapPlate(base);
-  if(close){
-   const focal=document.createElement('div');focal.id='focus';focal.style.backgroundImage='url(art/'+v+'.webp)';detail.replaceChildren(focal);
-  }
-  detail.classList.toggle('show',close);
- }
- if(close){
-  const target=$('focus');
-  const d=reduced.checked?({walk:7,explain:8,leave:11,reach:5,offer:7,flower:5,sleep:11,gaze:9}[v]):frame;
-  if(target.dataset.f!=d){target.style.backgroundPosition=(d%4)*100/3+'% '+Math.floor(d/4)*50+'%';target.dataset.f=d;}
+  detail.classList.remove('show');
+  screen.classList.toggle('near',close&&!reduced.checked);
  }
 }
 function ui(btn,name,title){const tag=$(btn);if(tag.title===title&&tag.dataset.type===name)return;tag.innerHTML=icon(name);tag.dataset.type=name;tag.title=title;tag.setAttribute('aria-label',title)}
@@ -163,17 +156,20 @@ function soundLevels(){
  return [quiet||ending?0:.62,(id===72||id===73&&pos[1]-starts[7]<14.2)?0:(j===6?.76:.46)];
 }
 let mix=0,pendingBoundary=null;
+const playTrack=exhibitionAudio($('sound'),audioSync);
 function audioSync(){
  let live=sound&&(where().prologue||playing||holdName()||getShotAfter>0||onceMotion>=0)&&!paper.open&&!document.hidden;
  cancelAnimationFrame(mix);
  if(!live){[music,birds].forEach(a=>a.pause());return;}
- for(const a of [music,birds]){if(a.paused){a.volume=0;a.play().catch(()=>{})}}
+ for(const a of [music,birds]){if(a.paused){a.volume=0;playTrack(a)}}
  const adjust=()=>{let cont=false;const levels=soundLevels();[music,birds].forEach((a,i)=>{let d=levels[i]-a.volume;if(Math.abs(d)<.015)a.volume=levels[i];else{a.volume=Math.min(1,Math.max(0,a.volume+d*.087));cont=true}});if(cont)mix=requestAnimationFrame(adjust)};
  adjust();
 }
 function toggleSound(){
- sound=!sound;ui('sound',sound?'audio':'mute',sound?'静音':'开启声音');$('sound').setAttribute('aria-pressed',sound);
- audioSync();
+ sound=!sound;syncSoundButton();audioSync();
+}
+function syncSoundButton(){
+ ui('sound',sound?'audio':'mute',sound?'静音':'开启声音');$('sound').setAttribute('aria-pressed',sound);
 }
 function resetDream(){hold=toggled=false;holdPointer=null;getShotAfter=0;onceMotion=-1;pausedTime=0}
 function setPlay(value){
@@ -410,4 +406,4 @@ function light(){
  }
  requestAnimationFrame(scene)
 }
-setNavigation();route();light();requestAnimationFrame(ticker);
+syncSoundButton();setNavigation();route();light();requestAnimationFrame(ticker);

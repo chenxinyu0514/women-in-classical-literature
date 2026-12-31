@@ -7,12 +7,11 @@
 <meta name="description" content="随杜丽娘两入花园，读汤显祖《牡丹亭》中的〈惊梦〉与〈寻梦〉。文学中的女性，从《诗经》到《红楼梦》。">
 <title>春色与梦痕 · 牡丹亭</title>
 <link rel="preload" href="art/mirror.webp" as="image" fetchpriority="high">
-<link rel="preload" href="art/title.webp" as="image" fetchpriority="high">
 <link rel="preload" href="art/song.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="exhibition.css">
+<link rel="stylesheet" href="exhibition.css"><link rel="stylesheet" href="../silk/type-c.css">
 <script src="text.js" defer></script>
-<script src="theatre.js" defer></script>
-</head>
+<script src="../silk/audio.js?v=2"></script><script src="theatre.js?v=music1" defer></script>
+<link rel="preload" href="../silk/river-scroll.png" as="image" fetchpriority="high"></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
 <defs>
@@ -39,7 +38,7 @@
 <div id="painting" role="img" aria-label="杜丽娘对着菱花镜，抬手整理鬓边的花钿。"><div id="matte"></div><div id="detail"></div></div>
 <section class="prologue" id="hero">
 <div class="overtitle"><i></i>汤显祖<span>《牡丹亭》</span><b></b>第十出</div>
-<h1><img src="art/title.webp" alt="春色与梦痕" fetchpriority="high"><span class="stamp" aria-hidden="true">情</span></h1>
+<h1>春色与梦痕<span class="stamp" aria-hidden="true">情</span></h1>
 <button id="firstLine" class="first-line" aria-label="细读杜丽娘〔绕池游〕">梦回莺啭，乱煞年光遍。<br>人立小庭深院。</button>
 <button class="entry" id="enter"><span class="round-play"><svg><use href="#play"/></svg></span>随她入园</button>
 </section>
@@ -58,7 +57,7 @@
 </div>
 <div id="timeline"><div class="rail"><div id="now"></div><input type="range" id="seek" min="0" max="60" step="0.1" value="0" aria-label="本出进度"></div><nav id="episodes" aria-label="选择小节"></nav></div>
 <div class="tools">
-<button id="sound" class="ic" aria-label="开启声音" title="开启声音"><svg><use href="#mute"/></svg></button>
+<button id="sound" class="ic" aria-label="静音" title="静音" aria-pressed="true"><svg><use href="#audio"/></svg></button>
 <button id="settings" class="ic" aria-label="观展设置" title="观展设置" aria-expanded="false" aria-controls="prefs"><svg><use href="#tune"/></svg></button>
 <button id="fs" class="ic" aria-label="全屏" title="全屏"><svg><use href="#full"/></svg></button>
 </div>
@@ -79,4 +78,4 @@
 </dialog>
 <audio loop preload="none" id="music" src="art/chamber.mp3"></audio><audio loop preload="none" id="birds" src="art/birds.mp3"></audio>
 <noscript>请开启浏览器的 JavaScript 功能，进入《春色与梦痕》互动展。</noscript>
-<script src="../tour.js" data-room="2"></script><a hidden id="toHonglou" href="../honglou/index.html">走进潇湘馆</a></body></html>
+<script src="../tour.js?v=river4" data-room="2"></script><a hidden id="toHonglou" href="../honglou/index.html">走进潇湘馆</a><script defer src="../silk/wings.js?v=river1" data-chapter="2"></script></body></html>
