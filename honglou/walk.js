@@ -1,5 +1,5 @@
 const notes={"自然知道": ["她一定会懂。", "「自然」两字说得笃定，宝玉省去了说明。", "他相信两人的默契，也把领会帕意的余地留给黛玉。"], "不解何意": ["想不明白用意。", "晴雯回去时还在想，反衬黛玉已经会意。", "她怕好心送礼反倒惹恼黛玉。"], "细心搜求": ["仔细揣摩。", "「搜求」写反复思量，「方」点出此刻才懂。", "黛玉自己把探病时的泪与眼前的帕联系起来。"], "空": ["徒然，白白地。", "一字重现，贯穿蓄泪与落泪。", "心意有人懂，未来却仍无着落。"], "为谁": ["为谁而流泪？", "问句停在「谁」，下一句才引出赠帕之人。", "她把名字留给读诗的人去想。"], "鲛绡": ["传说中鲛人织成的丝绢。", "以「鲛绡」称帕，让人联想到鲛人泣珠的传说。", "寻常的旧帕也带上了她的泪意。"], "惠赠": ["敬称对方赠予。", "上句问「谁」，这里用谢赠的口吻回应。", "读者知道她在向谁道谢，也听出她的伤悲。"]},feelings=["自己的苦意，宝玉竟能领会。", "彼此已经知心，两人的将来又会如何？", "若不懂其中深意，平白送两块旧帕，想来也有些可笑。", "这份往来若落在旁人眼里，便可能被说成私相传递。", "想到自己动不动就哭，她也觉得无味，有些难为情。"];const $=s=>document.querySelector(s),m=$('main'),d=$('dialog'),quiet=matchMedia('(prefers-reduced-motion:reduce)')
-let at=0,pending,auto,ctx,volume,muted=true,seen=new Set()
+let at=0,pending,auto,ctx,volume,muted=false,seen=new Set()
 const names=['竹径叩门','晴雯送帕','一帕五情','掌灯','烛下题帕','隔窗有影','月下离馆']
 function btn(label,action,c=''){return '<button class="'+c+'" onclick="'+action+'">'+label+'</button>'}
 function goBtn(label,n,c=''){return btn(label,'go('+n+')',c)}
@@ -42,18 +42,30 @@ function go(n){
  m.innerHTML='<div class="art gate"><button class="door" aria-label="轻叩院门" onclick="enter()"><span></span><span></span><em class="knock"></em></button>'+flies()+'</div><div class="title"><h1>帕影与诗泪</h1><div class="subtitle">夜游潇湘馆</div></div>'+btn('叩门入馆','enter()','enter')+previous
  }else if([1,3,5].includes(n)){
  m.className='indoor'+(n===3?' dim':'')
- let marks=n===1?hot(24,44,'晴雯递帕','fact(0,this)')+hot(55,77,'两方旧帕','fact(1,this)')+hot(71,53,'黛玉心语','fact(2,this)'):n===3?hot(46,58,'轻触掌灯','lamp()'):hot(24,42,'后院小门','fact(3,this)')+hot(77,36,'竹影屏风','fact(4,this)')+hot(56,76,'案上诗帕','fact(5,this)')
- m.innerHTML='<div class="art room"><div class="light"></div><div class="flame"></div>'+marks+'</div>'+bar(n===1?'同样两方旧帕，晴雯为何不解，黛玉又读懂了什么？':n===3?'读懂旧帕之后，黛玉要写些什么？':'她盼宝玉读懂的心意，也正是她怕旁人看见的。',goBtn(n===1?'回院':n===3?'再读五情':'重看诗帕',n-1)+(n===3?btn('掌灯题帕','lamp()','primary'):goBtn(n===1?'展开旧帕':'推窗赏月',n+1,'primary')))
+ let marks=n===1?hot(21,48,'晴雯递帕','fact(0,this)')+hot(48,82,'两方旧帕','fact(1,this)')+hot(74,54,'黛玉心语','fact(2,this)'):n===3?hot(36.4,57,'轻触掌灯','lamp()'):hot(20,33,'后院小门','fact(3,this)')+hot(69,35,'竹影屏风','fact(4,this)')+hot(46,70,'案上诗帕','fact(5,this)')
+ m.innerHTML='<div class="art room room'+n+'"><div class="light"></div><div class="flame"></div>'+marks+'</div>'+bar(n===1?'同样两方旧帕，晴雯为何不解，黛玉又读懂了什么？':n===3?'读懂旧帕之后，黛玉要写些什么？':'她盼宝玉读懂的心意，也正是她怕旁人看见的。',goBtn(n===1?'回院':n===3?'再读五情':'重看诗帕',n-1)+(n===3?btn('掌灯题帕','lamp()','primary'):goBtn(n===1?'展开旧帕':'推窗赏月',n+1,'primary')))
  }else if(n===2||n===4){
  m.className='table';m.innerHTML='<div class="desk"><div class="sheet"></div></div>'
  if(n===2){
  garden()
  }else write()
  }else{
- m.innerHTML='<div class="art" style="background-image:url(lantern.webp);background-size:auto 122%;background-position:left">'+flies()+'</div><div class="outro"><p>《氓》的女子作别，杜丽娘寻梦，黛玉题帕。</p><p>她们各自作出的选择，改变了什么？</p></div>'+bar('',btn('有字的 · 焚帕','study(6)')+btn('查阅文献','refs()')+link)
+ m.innerHTML='<div class="art" style="background-image:url(lantern.webp);background-size:cover;background-position:center">'+flies()+'</div><div class="outro"><p>《氓》的女子作别，杜丽娘寻梦，黛玉题帕。</p><p>她们各自作出的选择，改变了什么？</p></div>'+bar('',btn('有字的 · 焚帕','study(6)')+btn('查阅文献','refs()')+link)
  }
 }
 notes['泪泪']=['从蓄泪到垂泪。','「蓄泪」的末字又领起「泪空垂」，构成句内顶真。','眼泪再也藏不住了，下一句却仍要「暗洒」。']
+// Each vertical line has eight equal cells, including its final punctuation.
+function placeInk(verse, poemIndex) {
+ verse.querySelectorAll(':scope > div').forEach((column, index) => {
+  const line = poemIndex * 4 + index + 1
+  column.classList.add('ink-column')
+  column.style.setProperty('--calligraphy', 'url("poems/xingkai-' + line + '.svg?v=3")')
+  column.querySelectorAll('b').forEach((glyph, i) => {
+   glyph.style.top = i * 12.5 + '%'
+   glyph.style.backgroundPosition = 'center ' + (i / 7 * 100) + '%'
+  })
+ })
+}
 function write(){
  let count=0,start=null,dist=0
  const words=verses[poem]
@@ -61,8 +73,9 @@ function write(){
   $('.sheet').innerHTML='<div class="tabs">'+['其一','其二','其三'].map((t,i)=>'<button aria-pressed="'+(i===poem)+'" onclick="turn('+i+')">'+t+'</button>').join('')+'</div><section class="verse">'+words.map(s=>'<div>'+s.replace(/难拂拭|任他|点点|湘江|亦|不识|空|泪泪|为谁|鲛绡|惠赠|./gu,k=>[...k].map(c=>'<b '+(notes[k]?'data-word="'+k+'"':'')+'>'+c+'</b>').join(''))+'</div>').join('')+'<button id="brush" aria-label="提笔自动题诗" onclick="play()"></button></section><span class="note" id="hint">滑动题诗，或轻点毛笔</span>'
  m.insertAdjacentHTML('beforeend',bar(['暗洒闲抛却为谁？','枕上袖边，泪痕何在？','窗前的竹，也有泪痕吗？'][poem],goBtn('烛前',3)+btn('自动题诗','play()','primary')+goBtn('隔窗有影',5)))
  const v=$('.verse'),chars=[...v.querySelectorAll('b')],brush=$('#brush')
+ placeInk(v,poem)
  function paint(){
- let x=chars[Math.min(count,31)];brush.style.left=(x.parentNode.offsetLeft+x.parentNode.offsetWidth/2)+'px';brush.style.top=(x.getBoundingClientRect().top-v.getBoundingClientRect().top+8)+'px'
+ let x=chars[Math.min(count,31)];brush.style.left=(x.parentNode.offsetLeft+x.parentNode.offsetWidth/2)+'px';brush.style.top=(x.offsetTop+8)+'px'
  }
  function step(){
  if(count>=32)return

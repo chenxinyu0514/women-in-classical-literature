@@ -11,7 +11,7 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)')
 function fit(){
  const w=hero.clientWidth,h=hero.clientHeight
  if(!w)return
- const ratio=2021/778,small=innerWidth<=540
+ const ratio=1,small=innerWidth<=540
  const height=small?h*.79:Math.max(h,w/ratio),width=height*ratio
  Object.assign(stage.style,{width:width+'px',height:height+'px',left:(w-width)*(small?.84:innerWidth<=760?.75:.5)+'px',top:(small?0:(h-height)/2)+'px'})
 }

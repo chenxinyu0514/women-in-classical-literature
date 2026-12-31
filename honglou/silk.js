@@ -1,27 +1,36 @@
 let frame,amb,visited=new Set(),current=0
 function mix(){
- if(location.protocol==='file:' && amb){amb.volume=muted||document.hidden?0:[.55,.27,.15,.24,.19,.27,.55][at];return}
- if(!volume)return
- volume.gain.setTargetAtTime(muted||document.hidden?0:[.55,.27,.15,.24,.19,.27,.55][at],ctx.currentTime,muted?.05:.42)
+ if(!amb)return
+ const level=muted||document.hidden?0:[.55,.27,.15,.24,.19,.27,.55][at]
+ amb.volume=level
+ if(volume)volume.gain.setTargetAtTime(level,ctx.currentTime,.05)
 }
 function soundSetup(){
- document.addEventListener('visibilitychange',mix)
- $('#sound').onclick=async()=>{
- if(!ctx){
- ctx=new AudioContext();volume=ctx.createGain();volume.gain.value=0;volume.connect(ctx.destination)
- amb=new Audio('garden.mp3');amb.loop=true;if(location.protocol!=='file:')ctx.createMediaElementSource(amb).connect(volume)
- }
- muted=!muted
- if(!muted){ctx.resume();amb.play().catch(()=>{muted=true;sync()})}
- sync()
+ const button=$('#sound')
+ amb=new Audio('garden.mp3')
+ document.body.append(amb)
+ amb.loop=true
+ const playTrack=exhibitionAudio(button,sync)
  function sync(){
- mix();$('#sound').setAttribute('aria-pressed',!muted);$('#sound').ariaLabel=muted?'开启环境音':'关闭环境音'
- $('#waves').setAttribute('d',muted?'M16 10l5 5m0-5-5 5':'M16 9q3 3 0 6M19 6q6 6 0 12')
+  mix()
+  button.setAttribute('aria-pressed',String(!muted))
+  button.setAttribute('aria-label',muted?'开启环境音':'关闭环境音')
+  $('#waves').setAttribute('d',muted?'M16 10l5 5m0-5-5 5':'M16 9q3 3 0 6M19 6q6 6 0 12')
+  if(muted||document.hidden)amb.pause()
+  else playTrack(amb)
  }
- }
+ button.onclick=()=>{muted=!muted;sync()}
+ sync()
 }
 function knock(){
- if(muted)return
+ if(muted||!window.AudioContext)return
+ if(!ctx){
+  ctx=new AudioContext()
+  volume=ctx.createGain()
+  volume.connect(ctx.destination)
+  mix()
+ }
+ if(ctx.state==='suspended')ctx.resume()
  for(let f of [132,205,371]){
  let a=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime
  a.frequency.value=f;g.gain.value=0;g.gain.linearRampToValueAtTime(.035,t+.016);g.gain.exponentialRampToValueAtTime(.00001,t+.38)
@@ -30,11 +39,11 @@ function knock(){
 }
 const artworks=Array.from({length:6},(_,n)=>{let im=new Image();im.src='ink'+n+'.webp';return im})
 const titles=['知我心意','前路未卜','旧帕难解','隔窗有影','自惜泪痕','一帕之间，五味杂陈']
-const cues=['轻拂海棠，唤醒花色','轻触水面，荡开月影','轻揭帕角，惊起蝶影','拨开窗纱，望见竹影','拂过素帕，寻一滴泪','轻触重现合景，点字重读五情']
+const cues=['轻拂旧帕，读她的喜悦','掠过窗前，望向远山','拂过案头，细看旧帕','拂过窗格，看看谁在窗外','拂过袖边，寻一滴泪','轻触重现合景，点字重读五情']
 const glyph='喜悲笑惧愧'
 function garden(){
  m.className='table garden'
- m.innerHTML='<div class="folio"><button class="paint"><canvas width="512" height="512"></canvas><strong></strong></button><div class="words5"><h2>一帕五情</h2><div class="five">'+[...glyph].map((x,i)=>btn(x,'reveal('+i+')')).join('')+'</div><div aria-live="polite" id="text5"></div><small></small></div></div>'+bar('',goBtn('回到内室',1)+'<button id="all" hidden onclick="reveal(5)">五情合一</button>'+btn('为她掌灯','warm()','primary'))
+ m.innerHTML='<div class="folio"><button class="paint"><canvas width="768" height="512"></canvas><strong></strong></button><div class="words5"><h2>一帕五情</h2><div class="five">'+[...glyph].map((x,i)=>btn(x,'reveal('+i+')')).join('')+'</div><div aria-live="polite" id="text5"></div><small></small></div></div>'+bar('',goBtn('回到内室',1)+'<button id="all" hidden onclick="reveal(5)">五情合一</button>'+btn('为她掌灯','warm()','primary'))
  const el=$('.paint')
  let origin
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);origin=e}
@@ -63,13 +72,16 @@ function reveal(n,x=256,y=256,still=false){
  let line=still?'宝玉送来两方旧帕。黛玉想了又想，心头竟同时涌起五种滋味。':n===5?'喜他知心，又悲前路难料。她笑这份礼送得蹊跷，怕旁人议论，也为自己的眼泪难为情。':feelings[n]
  $('#text5').innerHTML='<div class="explain"><b>'+(still?'轻拂素帕，读她心事':titles[n])+'</b><p>'+line+'</p></div>'
  let img=artworks[n],start
+ // Keep the original square coordinate system for the ink gestures.
+ // Only the x coordinates move to match the landscape handkerchief.
+ const drawPanel=()=>c.drawImage(img,0,0,c.canvas.width,c.canvas.height)
  function tick(t){
  if(!el.isConnected)return
  if(!img.complete||!img.naturalWidth){if(!img.complete)frame=requestAnimationFrame(tick);return}
  start??=t
  let k=quiet.matches||still?1:Math.min(1,(t-start)/2550)
- c.clearRect(0,0,512,512)
- c.save();c.globalAlpha=.52;c.filter='grayscale(1)';c.drawImage(img,0,0);c.restore()
+ c.clearRect(0,0,c.canvas.width,c.canvas.height)
+ c.save();c.globalAlpha=.52;c.filter='grayscale(1)';drawPanel();c.restore()
  if(!still){
  c.save()
  if(k<.8){
@@ -77,13 +89,13 @@ function reveal(n,x=256,y=256,still=false){
  c.beginPath()
  for(let j=0;j<=110;j++){
  let a=j*Math.PI/55,R=r*(1+.036*Math.cos(a*7)+.024*Math.sin(a*13)+.01*Math.sin(a*31))
- c.lineTo(x+Math.cos(a)*R,y+Math.sin(a)*R)
+ c.lineTo(1.5*x+Math.cos(a)*R,y+Math.sin(a)*R)
  }
  c.clip()
  }
- c.globalAlpha=Math.min(1,k*4);c.drawImage(img,0,0);c.restore()
+ c.globalAlpha=Math.min(1,k*4);drawPanel();c.restore()
  }
- animateSilk(c,n,still?0:k,x,y,img)
+ c.save();c.scale(1.5,1);animateSilk(c,n,still?0:k,x,y,img);c.restore()
  if(k<1)frame=requestAnimationFrame(tick)
  else if(!complete&&visited.size===5&&n<5){$(".words5 small").textContent="五情已齐，轻点「五情合一」赏全景"}
  }
@@ -116,7 +128,7 @@ function animateSilk(c,n,t,x,y,img){
  c.save();c.globalAlpha=Math.sin(u*pi)
  for(let j=227;j<449;j+=2){
  let dx=Math.sin((j-Y)*.26-u*28)*14*Math.exp(-Math.abs(j-Y)/91)
- c.drawImage(img,92,j,328,2,92+dx,j,328,2)
+ c.drawImage(img,92*img.width/512,j*img.height/512,328*img.width/512,2*img.height/512,92+dx,j,328,2)
  }
  for(let j=0;j<4;j++){
  let r=u*244-j*30

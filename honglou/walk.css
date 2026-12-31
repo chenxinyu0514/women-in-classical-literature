@@ -13,7 +13,7 @@ svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linejoin:r
 main{height:100dvh;position:relative;overflow:hidden;isolation:isolate;background:#102822;animation:arrive .7s both}
 @keyframes arrive{from{opacity:0}}
 .art,.desk,.title,.outro,.sheet,.bar,.caption,.enter,.hot,.door,.flies,.light,.flame,.knock{position:absolute}
-.art,.desk{left:50%;top:50%;translate:-50% -50%;width:max(100vw,177.7dvh);aspect-ratio:1672/941;background:center/100% 100% no-repeat}
+.art,.desk{left:50%;top:50%;translate:-50% -50%;width:max(100vw,177.7dvh);aspect-ratio:1672/941;background:center/contain no-repeat}
 .gate{background-image:url(gate.webp);transform-origin:63.65% 55%;transition:transform 2s cubic-bezier(.6,.01,.8,1)}
 .gate:before,.room:before{content:"";position:absolute;inset:0;background:inherit;mask-image:radial-gradient(ellipse 30% 33% at 24% 5%,black 55%,transparent);transform-origin:10% 0;animation:wind 5s infinite alternate ease-in-out}
 @keyframes wind{to{transform:rotate(1.6deg)}}
@@ -61,20 +61,24 @@ h1{font-size:min(8.5vh,6.5vw);font-family:STKaiti,KaiTi,"Noto Serif CJK SC",seri
 .moods button.active,.moods button:hover{color:#fff1ce;background:#963f2d}
 .drop{position:absolute;width:13px;height:17px;border-radius:70% 30% 65% 40%;background:#51788166;box-shadow:inset 2px 1px 3px white;left:50%;top:48%;animation:drop 1.65s both;pointer-events:none}
 @keyframes drop{0%{transform:translateY(-110px);opacity:0}32%{opacity:1;transform:translateY(0)}100%{transform:scale(7);filter:blur(2px);opacity:0}}
-.verse{display:flex;flex-direction:row-reverse;justify-content:space-between;width:74%;height:72%;touch-action:none;position:relative;cursor:crosshair}
-.verse div{writing-mode:vertical-rl;font-size:6.1cqw;line-height:1.3;letter-spacing:.24em;text-align:left}
-.verse b{font-weight:500;opacity:0;transition:opacity .33s,filter .4s;filter:blur(4px)}
-.verse .written{opacity:1;filter:none}
+.desk:has(.verse){width:min(138vw,91dvh);top:46%}
+.sheet:has(.verse){inset:9% 17% 14%;gap:2%}
+.verse{display:flex;flex-direction:row-reverse;justify-content:space-between;width:75%;height:73%;touch-action:none;position:relative;cursor:crosshair}
+.verse .ink-column{position:relative;height:100%;aspect-ratio:120/800;flex:none;font-size:0;line-height:0}
+.verse b{position:absolute;left:0;width:100%;height:12.5%;background:var(--calligraphy) no-repeat;background-size:100% 800%;opacity:0;transition:opacity .26s,clip-path .17s linear;clip-path:inset(0 0 100% 0)}
+.verse .written{opacity:1;clip-path:inset(0)}
 .verse.ready{cursor:auto}
-.ready [data-word]{cursor:pointer;color:#863425;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.ready .selected{background:#a74d3630}
+.verse.ready [data-word]{cursor:pointer;filter:brightness(0) invert(24%) sepia(49%) saturate(1640%) hue-rotate(338deg) brightness(90%)}
+.verse.ready [data-word]:after{content:"";position:absolute;inset:6% auto 6% 0;border-left:1px solid #863425}
+.verse.ready .selected{outline:1px solid #863425;outline-offset:-1px}
+@media(prefers-reduced-motion:reduce){.verse b{transition:none}}
 #brush{position:absolute;pointer-events:none;width:4cqw;height:31cqw;transform-origin:center bottom;transform:translate(-50%,-100%) rotate(32deg);background:linear-gradient(90deg,#20170e,#a06335,#492616 70%,#231911);clip-path:polygon(30% 0,70% 0,76% 74%,92% 84%,50% 100%,8% 84%,24% 74%);border-radius:12px}
 #brush:after{content:"";position:absolute;inset:72% 0 0;background:linear-gradient(#171310 14%,#cab087 15%,#1b1812 70%)}
 dialog{width:min(490px,91vw);border:1px solid #bba379;outline:1px solid #fff1cc;outline-offset:-7px;background:#f5ead3;color:#253c31;padding:36px clamp(22px,4vw,42px);max-height:86dvh;box-shadow:0 10px 70px #0007;animation:arrive .3s}
 dialog::backdrop{background:#09191899;backdrop-filter:blur(4px)}
 dialog h2{font-weight:500;margin:0 0 16px;letter-spacing:.09em}
 dialog p{line-height:1.95;margin:.8em 0}
-dialog img{width:100%;max-height:32dvh;object-fit:cover;object-position:center 40%;display:block}
+dialog img{display:block;width:100%;height:auto;max-height:40dvh;object-fit:contain}
 dialog a,dialog button:not(.close){display:block;padding:10px 0;border-bottom:1px solid #875a353b;color:#843927;width:100%;text-align:left}
 .close{position:absolute;right:12px;top:8px;font-size:26px;width:40px}
 .outro{inset:0;display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:24px;padding-bottom:10vh;background:#0d231e77}
@@ -144,3 +148,64 @@ main>.previous{position:absolute;right:4vw;bottom:max(4vh,env(safe-area-inset-bo
 main>.previous:hover,main>.previous:focus-visible{text-decoration:underline;text-underline-offset:6px;color:white}
 .opening>.previous{opacity:0;pointer-events:none}
 @media(max-aspect-ratio:1/1){main>.previous{font-size:14px;right:50%;translate:50% 0;white-space:nowrap;bottom:max(1dvh,env(safe-area-inset-bottom));line-height:42px}main>.enter{top:calc(100% - max(1dvh,env(safe-area-inset-bottom)) - 68px)}}
+
+.gate{transform-origin:68.5% 60%}
+.door{left:62.45%;top:44.4%;width:11.8%;height:31.7%}
+.door span{background-size:1695% 315.46%;background-position:66.36% 65%}
+.door span+span{background-position-x:72.65%}
+
+.room3,.room5{background-image:url(scene0.webp)}
+.room1 .light,.room1 .flame{display:none}
+.flame,.light{left:36.3%;top:54.2%}
+.shine .room{transform-origin:36.3% 54%}
+.desk{aspect-ratio:1;width:min(116vw,101dvh)}
+.sheet{inset:8% 20%}
+.table{background-color:#35261c}
+.indoor .bar,.bar{background:linear-gradient(transparent,#1e150edb 43%,#1a1412);padding-top:36px}
+@media(max-aspect-ratio:4/5){
+ .room,.room3,.room5{width:135vw;top:46%}
+ .gate{translate:-68.4% -50%}
+ .desk{width:157vw}
+
+ .hot span{font-size:13px}
+ .sheet{inset:10% 21%}
+ .art:has(+.outro){background-position:75% center!important}
+}
+
+.light,.flame{top:51.4%}
+.room .hot span{background:#281e13e8;color:#fff4da}
+@media(max-aspect-ratio:4/5){.room1 button:nth-of-type(1){left:20%!important}.room5 button:nth-of-type(1){left:23%!important}.room5 button:nth-of-type(2){left:74%!important}}
+
+.room .hot{padding:7px}
+.room .hot span{font-size:14px}
+.room .hot:nth-of-type(2){gap:10px}
+.room3 .hot{gap:24px}
+
+.room.room1:before{animation:none;mask-image:none;opacity:0}
+
+/* The handkerchief delivery is horizontal. The candlelit desk is square.
+   Keep the stage identical to the art so controls stay on their subjects. */
+.art.room{
+ top:45%;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+ background-size:contain;background-position:center;
+}
+.art.room1{aspect-ratio:1672/941;width:min(100vw,143dvh)}
+.art.room3,.art.room5{aspect-ratio:1;width:min(100vw,82dvh)}
+.room .light,.room .flame{left:36.3%;top:53%}
+.indoor:has(.room3,.room5):after{background:linear-gradient(#1b100fc9,#170f0de0),url(scene0.webp) center/cover;filter:blur(14px)}
+.desk{aspect-ratio:1;background-size:contain;width:min(126vw,102dvh)}
+@media(max-aspect-ratio:1/1){
+ .art.room{top:44%;mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+ .art.room1{width:min(120vw,137dvh)}
+ .art.room3,.art.room5{width:min(105vw,76dvh)}
+ .room1 .hot:first-of-type{left:21%!important}
+ .room1 .hot:nth-of-type(3){left:74%!important}
+ .desk{width:min(150vw,99dvh)}
+}
+@media(max-height:560px){
+ .art.room{top:44%}
+ .art.room1{width:min(100vw,146dvh)}
+ .art.room3,.art.room5{width:min(100vw,84dvh)}
+ .room .hot{padding:2px;gap:4px}
+ .room .hot span{font-size:12px;padding:2px 5px}
+}

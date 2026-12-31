@@ -1,5 +1,5 @@
 .hero{position:relative;overflow:hidden;isolation:isolate}
-.night{position:absolute;pointer-events:none;z-index:-2;background:url(lantern.webp) center/100% 100%}
+.night{position:absolute;pointer-events:none;z-index:-2;background:url(lantern.webp) center/cover}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#082a26a3,transparent 64%);pointer-events:none}
 .night>*{position:absolute;inset:0}
 .branch{background:inherit;will-change:transform}
@@ -60,10 +60,12 @@ details p{margin-top:.45em}
 .album>img,.plates,.folio>img{width:100%;aspect-ratio:1.65;object-position:center 57%}
 .album>div{padding-top:1.4rem}
 .plates{grid-row:1}
-.plates img{height:100%;object-position:center 36%}
+.plates img{height:100%;object-fit:contain;object-position:center}
 .folio>img{aspect-ratio:1.16;object-position:50% 41%}
 .folio .verse{padding:20px 12px}
 .verse>div:first-of-type{font-size:1.34rem;margin:.6rem 0}
 #write .lead{font-size:1rem;margin:1.25rem 0}
 }
 @media(prefers-reduced-motion:reduce){.replay{display:none}.plates img{transition:none}}
+
+.plates img,.album>img,.folio>img{object-fit:contain}
