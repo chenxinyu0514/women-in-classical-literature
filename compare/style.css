@@ -28,7 +28,7 @@ nav { display: flex; gap: 2rem; align-self: stretch; }
 nav a { display: grid; align-items: center; border-bottom: 2px solid transparent; text-decoration: none; padding: .6rem .15rem; color: #cecab9; white-space: nowrap; font-family: var(--serif); letter-spacing: .09em; }
 nav a[aria-current] { border-color: var(--gold); color: #fef3da; font-weight: 700; }
 .hero { position: relative; min-height: clamp(440px, 46vw, 640px); overflow: hidden; isolation: isolate; color: #fff8e6; display: flex; align-items: center; background: #234338; }
-.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #142b24ed, #172f27a1 35%, #142b2424 75%), linear-gradient(0deg, #152f27a8, transparent 30%), url('hero.jpg') center 56% / cover no-repeat; animation: pull-back 3s ease-out both; }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #142b24ed, #172f27a1 35%, #142b2424 75%), linear-gradient(0deg, #152f27a8, transparent 30%), url('../silk/scroll.webp') center 56% / cover no-repeat; animation: pull-back 3s ease-out both; }
 @keyframes pull-back { from { transform: scale(1.1); } to { transform: scale(1); } }
 .hero-inner { padding-block: 5.5rem 7.3rem; }
 .eyebrow { color: #536b5c; font-size: .89rem; font-weight: 700; letter-spacing: .13em; margin-bottom: .7rem; }
@@ -145,3 +145,13 @@ sup.fn a { text-decoration: none; color: var(--rose); padding: 0 .12em; }
   *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; }
   .replay { display: none; }
 }
+
+
+.hero::before{background:linear-gradient(90deg,#291c10d6,#462d1766 44%,transparent 85%),linear-gradient(0deg,#1a2217aa,transparent 35%),url('../silk/scroll.webp') center 60%/cover no-repeat;animation:none}
+.garden-map img{aspect-ratio:16/9}
+.garden-map .hotspots{aspect-ratio:16/9}
+.hotspots [data-scene="rocks"]{left:20%;top:69%}
+.hotspots [data-scene="pavilion"]{left:51%;top:40%}
+.hotspots [data-scene="plum"]{left:82%;top:30%}
+@media(max-width:660px){.hero::before{background-position:center,center,50% 52%}}
+
