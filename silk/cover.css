@@ -1,0 +1,71 @@
+/* Reuse the original brush strokes at both viewport sizes. */
+#garden .intro h1{
+  background:#a02818;
+  -webkit-mask:url(ink/women.png) center / contain no-repeat;
+  mask:url(ink/women.png) center / contain no-repeat;
+}
+#garden .intro h1 .ink-title{opacity:0}
+@media(min-aspect-ratio:1.221) and (min-width:751px){
+  #garden .lady{
+    width:min(52vw,81svh);right:0;bottom:max(9.5%,66px);
+    transform:translateY(26%);clip-path:inset(0 0 26% 0);
+  }
+  #garden .headnav{margin-right:clamp(0px,calc(85svh - 30vw),27vw)}
+}
+@media(max-aspect-ratio:1.22),(max-width:750px){
+  #garden{
+    --art-width:min(100vw,60svh);
+    --unit:min(1vw,.6svh);
+    padding:0 6vw max(10px,env(safe-area-inset-bottom));
+    gap:0;min-height:100svh;overflow:hidden;
+  }
+  #garden header{padding:9px 0;justify-content:space-between;font-size:clamp(10px,2.8vw,14px)}
+  #garden .headnav{gap:1.5vw;margin-left:auto}
+  #garden .intro{display:contents}
+  #garden .intro > *{position:relative;z-index:3;order:2}
+  #garden .intro .kicker{
+    display:flex;justify-content:space-between;align-items:center;
+    color:#a02818;font-size:clamp(11px,3vw,17px);letter-spacing:.08em;
+    margin:clamp(10px,2.4svh,24px) 0 0;
+  }
+  #garden .kicker::after,#garden .divider{display:none}
+  #garden .intro h1{width:100%;margin:clamp(14px,3.2svh,32px) 0 4vw}
+  #garden .intro h2{font-size:clamp(18px,5.1vw,34px);line-height:1.45;letter-spacing:.035em;margin:0}
+  #garden .intro p{
+    font-size:clamp(14px,4.1vw,24px);margin:5vw 0 0;line-height:1.82;
+    text-shadow:0 1px 4px #f9ecd9,0 0 8px #f9ecd9;
+  }
+  #garden .album{
+    flex:0 0 auto;align-self:flex-end;width:var(--art-width);
+    margin:calc(-26 * var(--unit)) -6vw 0 0;aspect-ratio:100/104;
+  }
+  #garden .fan{width:160%;bottom:15%;left:0}
+  #garden .lady{
+    width:69%;right:0;bottom:0;
+    mask-image:linear-gradient(black 84%,transparent 100%);
+  }
+  #garden .to-boat{left:44%;bottom:32%}
+  #garden .intro .start-link{order:4;margin:calc(-12 * var(--unit)) 0 0 -3vw}
+  #garden .start-link a{font-size:clamp(16px,4.35vw,24px);padding:.5em 1.25em}
+  #garden nav{
+    order:5;margin-top:clamp(18px,4svh,42px);padding:1.4svh 0;row-gap:.4svh;
+  }
+  #garden nav a{padding:1.2svh 0;font-size:clamp(14px,3.6vw,21px)}
+}
+
+@media(max-aspect-ratio:1.22) and (max-height:820px), (max-width:750px) and (max-height:820px){
+  #garden{--art-width:min(100vw,53svh);--unit:min(1vw,.53svh)}
+  #garden header{padding:5px 0}
+  #garden .intro .kicker{margin-top:1.6svh}
+  #garden .intro h1{margin:2svh 0 2.6vw}
+  #garden .intro p{margin-top:3vw;line-height:1.68}
+  #garden nav{margin-top:2.4svh;padding:1svh 0}
+  #garden nav a{padding:7px 0}
+}
+
+@media(max-aspect-ratio:1.22),(max-width:750px){
+  #garden .album{overflow:visible;--fan-offset:clamp(-10vw,calc(100% - 100vw),0px)}
+  #garden .fan{left:var(--fan-offset)}
+  #garden .to-boat{margin-left:var(--fan-offset)}
+  #garden .intro p{max-width:100%;font-size:clamp(14px,min(4.1vw,2.25svh),24px)}
+}
